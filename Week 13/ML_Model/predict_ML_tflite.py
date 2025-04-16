@@ -1,6 +1,7 @@
 import numpy as np
 from sense_hat import SenseHat
 import tflite_runtime.interpreter as tflite
+import time
 
 # Initialize SenseHat
 sense = SenseHat()
@@ -13,6 +14,9 @@ interpreter.allocate_tensors()
 input_details = interpreter.get_input_details()
 output_details = interpreter.get_output_details()
 
+# Check model input shape
+expected_input_shape = input_details[0]['shape'][1]  # usually 61
+
 # Function to get gyro/accel data from SenseHat
 def get_gyro_accel_data():
     accel = sense.get_accelerometer_raw()
@@ -22,19 +26,11 @@ def get_gyro_accel_data():
 
 # Function to make a prediction based on gyro/accel data
 def predict(data):
-    # Preprocess the data to match the input shape of the model
-    data = data.reshape((1,6)).astype(np.float32)
-    
-    # Set the tensor to point to the input data to be inferred
+    data = data.reshape((1, -1)).astype(np.float32)
     interpreter.set_tensor(input_details[0]['index'], data)
-    
-    # Run inference
     interpreter.invoke()
-    
-    # Get the prediction results
     output_data = interpreter.get_tensor(output_details[0]['index'])
     prediction = np.argmax(output_data)
-    
     return prediction
 
 # Function to update LED matrix based on prediction
@@ -51,15 +47,27 @@ def update_led_matrix(prediction):
     elif prediction == 3:
         color = (255, 0, 0)  # Red for falling
         print("Falling")
-    
-    # Update LED matrix with the color
+    else:
+        color = (255, 255, 255)  # White for unknown
+        print("Unknown")
+
     sense.clear(color)
 
-# Main loop to continuously get data, make predictions, and update LED matrix
-window_size = 1
+# Calculate how many sensor frames are needed to match model input size
+frame_size = 6  # 3 accel + 3 gyro
+window_size = expected_input_shape // frame_size
+
 data_window = []
 
+# Main loop to continuously get data, make predictions, and update LED matrix
 while True:
     data = get_gyro_accel_data()
-    prediction = predict(data)
-    update_led_matrix(prediction)
+    data_window.append(data)
+
+    if len(data_window) == window_size:
+        data_np = np.array(data_window).flatten()
+        prediction = predict(data_np)
+        update_led_matrix(prediction)
+        data_window.pop(0)  # maintain rolling window
+
+    time.sleep(0.1)  # Add delay to control sampling rate
