@@ -55,7 +55,7 @@ def update_led_matrix(prediction):
 
 # Calculate how many sensor frames are needed to match model input size
 frame_size = 6  # 3 accel + 3 gyro
-window_size = expected_input_shape // frame_size
+window_size = (expected_input_shape + frame_size - 1) // frame_size
 
 data_window = []
 
@@ -65,7 +65,7 @@ while True:
     data_window.append(data)
 
     if len(data_window) == window_size:
-        data_np = np.array(data_window).flatten()
+        data_np = np.array(data_window).flatten()[:expected_input_shape]
         prediction = predict(data_np)
         update_led_matrix(prediction)
         data_window.pop(0)  # maintain rolling window
