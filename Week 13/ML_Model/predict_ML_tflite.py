@@ -70,4 +70,4 @@ while True:
         update_led_matrix(prediction)
         data_window.pop(0)  # maintain rolling window
 
-    time.sleep(0.1)  # Add delay to control sampling rate
+    time.sleep(1)  # Add delay to control sampling rate
