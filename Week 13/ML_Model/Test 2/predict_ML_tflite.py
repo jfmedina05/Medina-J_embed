@@ -5,7 +5,7 @@ import tflite_runtime.interpreter as tflite
 window_size = 10         #CHANGE IF NEEDED
 
 # Load the TensorFlow Lite model
-interpreter = tflite.Interpreter(model_path="ML_RT_JM_TEST.tflite") #change the name for your model
+interpreter = tflite.Interpreter(model_path="ML_RT_JM.tflite") #change the name for your model
 interpreter.allocate_tensors()
 
 # Get input and output tensors
