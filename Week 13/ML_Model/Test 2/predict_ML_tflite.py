@@ -27,7 +27,7 @@ def prepare_data(window_size): #change window size if needed
     for _ in range(window_size):
         sensor_data = get_sensor_data()
         data.append(sensor_data)
-        time.sleep(0.1)  # Adjust the sleep time as needed to match the sampling rate
+        time.sleep(0.01)  # Adjust the sleep time as needed to match the sampling rate
     return np.array(data).reshape(1, window_size, 6)
 
 # Function to perform inference
