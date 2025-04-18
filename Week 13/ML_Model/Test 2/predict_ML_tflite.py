@@ -32,7 +32,7 @@ def prepare_data(window_size): #change window size if needed
 
 # Function to perform inference
 def perform_inference():
-    input_data = prepare_data()
+    input_data = prepare_data(10)
     interpreter.set_tensor(input_details[0]['index'], input_data.astype(np.float32))
     interpreter.invoke()
     output_data = interpreter.get_tensor(output_details[0]['index'])
