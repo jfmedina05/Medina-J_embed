@@ -43,6 +43,7 @@ The initial Neural Network (NN) model provided had an accuracy of approximately 
 - The **optimized TFLite** model was faster and smaller, with improved responsiveness for walking vs. falling scenarios.
 - The optimized model exhibited overfitting, which was addressed using **K-Folds** and dropout adjustments.
 - Despite having the same base architecture, optimizations during the TFLite conversion process led to different inference characteristics.
+- Three test were conducted in making this ML Model. The numbers taken for the optimized model are from Test 3
 
 ---
 
