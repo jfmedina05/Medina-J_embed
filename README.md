@@ -1,33 +1,53 @@
 # Medina-J_embed
-### 4/21/2025 Project Checkpoint: Optimized Embedded Model ###
-** Lab Partners: Jaiden Medina and Ramiro Toledo **
-- The lab partners Jaiden Medina and Ramiro Toledo worked with their Raspberry Pi, ID number .
-- The initial model given to Jaiden Medina and Ramiro Toledo had an accuracy ~0.80. This was an NN model. The NN model was optimized by:
-  - [x]: firstly, implementing a Standard Scaler to standardize the data and get rid of noise
-  - [x]: Creating a Sliding window, similar to the base NN model but with a window size of 20
-  - [x]: Increasing the training set size from 0.6 to 0.8 changing the size of the training set to 8899 from 6698
-  - [x]: Architecturally, these models differ. Those differences being:
-      - The optimized model had 2 Conv1D Layers compared to the initial model having one
-      - The optimized model has two MaxPooling1D layers compared to the initial model having one
-          - Deeper feature extraction due to the increased convolution and pooling
-      - The optimized model has a Dropout Rate of 0.3 compated to the initial mdoel having a dropout rate of 0.2
-      - The optimized model trained for 50 epochs rather than 15 epochs
-          - Used the same optimizer (adam) and batch size (32)
-      - K-Folds were implemented in hopes to reduce overfitting by splitting up the data and testing it seperatly.
+### Project Checkpoint – April 21, 2025  
+### Optimized Embedded Model Report  
 
+**Lab Partners:** Jaiden Medina and Ramiro Toledo  
+**Raspberry Pi ID Number:** 975800
 
-The Model Accuracy's can be seen below:
-- Initial Model Accuracy: ~0.80
-- Optimized Model Accuracy: 0.98-0.99
+---
 
+## Model Development Summary
 
-The Model Size's can be seen below: 
-- Initial Model Size:
-- Optimized Model Size:
-- Optimized Model TFlite Size: 
+The initial Neural Network (NN) model provided had an accuracy of approximately **0.80**. Jaiden Medina and Ramiro Toledo optimized this model using the following techniques:
 
+### Optimizations Performed
+- Applied **Standard Scaler** to reduce noise in the data.
+- Implemented a **sliding window** approach with a window size of **20** (same as base model).
+- Increased the **training set size** from 60% (6,698 samples) to 80% (8,899 samples).
+- **Architectural improvements:**
+  - Increased **Conv1D layers** from 1 → 2.
+  - Increased **MaxPooling1D layers** from 1 → 2 for deeper feature extraction.
+  - Increased **Dropout Rate** from 0.2 → 0.3.
+  - Increased training epochs from **15 → 50**.
+  - Maintained the same **optimizer** (Adam) and **batch size** (32).
+- Introduced **K-Fold Cross-Validation** to reduce overfitting by testing across multiple data splits.
 
-[x] Pi ID#: 
-[x]: Summary of Optimizations
-[x] Model Accuracy:
-[x] Inference Time
+---
+
+## Model Performance
+
+| Metric                       | Initial Model |  Optimized Model |
+|------------------------------|---------------|------------------|
+| **Accuracy**                 | ~0.80         | 0.98–0.99        |
+| **Model Size**               | 40 KB         | 284 KB           |
+| **TFLite Size**              | 40 KB         | 80 KB            |
+| **Inference Time (TFLite)**  | 0.1 s         | 0.01 s           |
+
+---
+
+## Additional Comments
+
+- Two TFLite models were generated: **non-optimized (noOpt)** and **optimized**.
+- The **non-optimized TFLite** model was more accurate—especially at distinguishing sitting vs. standing—but had a slower inference time.
+- The **optimized TFLite** model was faster and smaller, with improved responsiveness for walking vs. falling scenarios.
+- The optimized model exhibited overfitting, which was addressed using **K-Folds** and dropout adjustments.
+- Despite having the same base architecture, optimizations during the TFLite conversion process led to different inference characteristics.
+
+---
+
+## Checklist Summary
+- [x] Pi ID#: 975800
+- [x] Summary of Optimizations
+- [x] Model Accuracy
+- [x] Inference Time
