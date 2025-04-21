@@ -27,12 +27,12 @@ The initial Neural Network (NN) model provided had an accuracy of approximately 
 
 ## Model Performance
 
-| Metric                       | Initial Model |  Optimized Model |
-|------------------------------|---------------|------------------|
-| **Accuracy**                 | ~0.80         | 0.98–0.99        |
-| **Model Size**               | 40 KB         | 284 KB           |
-| **TFLite Size**              | 40 KB         | 80 KB            |
-| **Inference Time (TFLite)**  | 0.1 s         | 0.01 s           |
+| Metric                       | Initial Model |  Optimized Model | Non-Optmized Model |
+|------------------------------|---------------|------------------|--------------------|
+| **Accuracy**                 | ~0.80         | 1.00             | 0.98-0.99          |
+| **Model Size**               | 164 KB        | 284 KB           | 284 KB             |
+| **TFLite Size**              | 40 KB         | 80 KB            | 284 KB             |
+| **Inference Time (TFLite)**  | 0.1 s         | 0.01 s           | ~0.1s              |
 
 ---
 
