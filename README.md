@@ -1,54 +1,54 @@
-# Medina-J_embed
-### Project Checkpoint – April 21, 2025  
-### Optimized Embedded Model Report  
+# Embedded Activity Recognition
 
-**Lab Partners:** Jaiden Medina and Ramiro Toledo  
-**Raspberry Pi ID Number:** 975800
+An embedded machine learning project for real-time human activity recognition on a Raspberry Pi. This project focused on improving model accuracy, managing inference tradeoffs, and deploying an optimized neural network in an edge-computing environment.
 
----
+## Overview
+This project involved optimizing a neural network for activity classification and deploying the resulting model to a Raspberry Pi. The work emphasized embedded AI constraints such as model size, inference speed, and real-world usability, while improving classification performance through architecture tuning and preprocessing improvements.
 
-## Model Development Summary
+## Project Goals
+- Improve the accuracy of an existing embedded neural network model
+- Deploy an optimized model for edge inference on Raspberry Pi
+- Evaluate tradeoffs between accuracy, model size, and inference time
+- Strengthen experience with embedded ML workflows
 
-The initial Neural Network (NN) model provided had an accuracy of approximately **0.80**. Jaiden Medina and Ramiro Toledo optimized this model using the following techniques:
+## Tech Stack
+- Python
+- TensorFlow / Keras
+- TensorFlow Lite
+- NumPy
+- scikit-learn
+- Raspberry Pi
 
-### Optimizations Performed
-- Applied **Standard Scaler** to reduce noise in the data.
-- Implemented a **sliding window** approach with a window size of **20** (same as base model).
-- Increased the **training set size** from 60% (6,698 samples) to 80% (8,899 samples).
-- **Architectural improvements:**
-  - Increased **Conv1D layers** from 1 → 2.
-  - Increased **MaxPooling1D layers** from 1 → 2 for deeper feature extraction.
-  - Increased **Dropout Rate** from 0.2 → 0.3.
-  - Increased training epochs from **15 → 50**.
-  - Maintained the same **optimizer** (Adam) and **batch size** (32).
-- Introduced **K-Fold Cross-Validation** to reduce overfitting by testing across multiple data splits.
+## Key Improvements
+- Applied standard scaling to reduce noise in the data
+- Increased training set size from 60% to 80%
+- Expanded the architecture with additional Conv1D and MaxPooling1D layers
+- Increased dropout from 0.2 to 0.3
+- Increased training epochs from 15 to 50
+- Evaluated optimized and non-optimized TensorFlow Lite models
 
----
+## Results
+- Improved baseline model accuracy from approximately 0.80 to a significantly higher optimized result
+- Balanced classification performance with edge-device constraints
+- Produced deployable TensorFlow Lite models for embedded use
+- Strengthened understanding of the tradeoff between responsiveness and model complexity
 
-## Model Performance
+## Repository Structure
+- `Week 10/`, `Week 11/`, `Week 12/`, `Week 13/` – project development over time
+- `README.md` – project report and summary
 
-| Metric                       | Initial Model |  Optimized Model | Non-Optmized Model |
-|------------------------------|---------------|------------------|--------------------|
-| **Accuracy**                 | ~0.80         | 1.00             | 0.98-0.99          |
-| **Model Size**               | 164 KB        | 284 KB           | 284 KB             |
-| **TFLite Size**              | 40 KB         | 80 KB            | 284 KB             |
-| **Inference Time (TFLite)**  | 0.1 s         | 0.75 s           | ~1.0s              |
+## What This Project Demonstrates
+- Embedded machine learning on real hardware
+- Model optimization under deployment constraints
+- Neural network architecture tuning for practical use
+- End-to-end experience from preprocessing to edge deployment
 
----
+## Future Improvements
+- Add dataset and label documentation
+- Include plots for training/validation accuracy and loss
+- Benchmark inference latency more systematically
+- Explore quantization for smaller and faster TFLite deployment
+- Add a demo video or sample output workflow
 
-## Additional Comments
-
-- Two TFLite models were generated: **non-optimized (noOpt)** and **optimized**.
-- The **non-optimized TFLite** model was more accurate—especially at distinguishing sitting vs. standing—but had a slower inference time.
-- The **optimized TFLite** model was faster and smaller, with improved responsiveness for walking vs. falling scenarios.
-- The optimized model exhibited overfitting, which was addressed using **K-Folds** and dropout adjustments.
-- Despite having the same base architecture, optimizations during the TFLite conversion process led to different inference characteristics.
-- Three test were conducted in making this ML Model. The numbers taken for the optimized model are from Test 3
-
----
-
-## Checklist Summary
-- [x] Pi ID#: 975800
-- [x] Summary of Optimizations
-- [x] Model Accuracy
-- [x] Inference Time
+## Why This Project Matters
+This project sits at the intersection of machine learning, embedded systems, and real-world deployment. It reflects my interest in intelligent systems that move beyond model training and into practical, resource-constrained applications.
