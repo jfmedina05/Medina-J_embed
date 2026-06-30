@@ -1,5 +1,20 @@
 # Embedded Activity Recognition
 
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
+  <img alt="TensorFlow" src="https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white">
+  <img alt="Keras" src="https://img.shields.io/badge/Keras-D00000?logo=keras&logoColor=white">
+  <img alt="TensorFlow Lite" src="https://img.shields.io/badge/TensorFlow%20Lite-FF6F00?logo=tensorflow&logoColor=white">
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white">
+  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white">
+  <img alt="Jupyter Notebook" src="https://img.shields.io/badge/Jupyter%20Notebook-F37626?logo=jupyter&logoColor=white">
+  <img alt="Raspberry Pi" src="https://img.shields.io/badge/Raspberry%20Pi-A22846?logo=raspberrypi&logoColor=white">
+  <img alt="Edge AI" src="https://img.shields.io/badge/Edge%20AI-Embedded%20ML-6f42c1?logoColor=white">
+  <img alt="Time Series" src="https://img.shields.io/badge/Time%20Series-Activity%20Recognition-2C8EBB?logoColor=white">
+  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white">
+  <img alt="Markdown" src="https://img.shields.io/badge/Markdown-000000?logo=markdown&logoColor=white">
+</p>
+
 An embedded machine learning project for real-time human activity recognition and fall-detection experimentation on a Raspberry Pi. This project focuses on building, optimizing, converting, and deploying neural network models for edge inference under real-world embedded constraints.
 
 The project demonstrates an end-to-end embedded AI workflow: sensor data collection, preprocessing, model training, architecture tuning, TensorFlow Lite conversion, Raspberry Pi deployment, and evaluation of accuracy, model size, and inference performance.
